@@ -1,0 +1,50 @@
+import java.util.*;
+
+public class Main {
+
+    static int abc(String s) {
+        int total = 0;
+
+        for (int i = 0; i < s.length(); i++) {
+            char x = s.charAt(i);
+            int y = x - '0';
+
+            total = (total * 10) + y;
+        }
+
+        return total;
+    }
+
+    public static void main(String[] args) {
+
+        String exp = "10+20-34*156/2";
+
+        Stack<Integer> nums = new Stack<>();
+        Stack<Character> symbols = new Stack<>();
+
+        String s = "";
+
+        for (int i = 0; i < exp.length(); i++) {
+
+            if (Character.isDigit(exp.charAt(i))) {
+                s = s + exp.charAt(i);
+            }
+            else {
+                int n = abc(s);
+
+                s = "";
+
+                nums.add(n);
+                symbols.add(exp.charAt(i));
+            }
+        }
+
+        if (!s.equals("")) {
+            int n = abc(s);
+            nums.add(n);
+        }
+
+        System.out.println(nums);
+        System.out.println(symbols);
+    }
+}
